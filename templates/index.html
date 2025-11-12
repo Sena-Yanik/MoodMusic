@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodMusic 🎧</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎵 MoodMusic</h1>
+            <p class="subtitle">Ruh halini anlat, sana özel bir şarkı önerelim</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form action="/result" method="POST" class="mood-form">
+            <textarea 
+                name="text" 
+                rows="5" 
+                placeholder="Bugün nasıl hissediyorsun? Bize anlat... 
+(mutlu, üzgün, kızgın, romantik, enerjik, sakin, stresli, heyecanlı, nostaljik)" 
+                required
+                maxlength="500"
+            ></textarea>
+            
+            <button type="submit" class="submit-btn">
+                <span>🎶</span> Şarkımı Bul
+            </button>
+        </form>
+
+        <div class="info-box">
+            <p>💡 İpucu: Ne kadar detaylı yazarsan, o kadar iyi anlayabiliriz!</p>
+            <p style="margin-top: 10px; font-size: 0.85rem; color: #888;">
+                🎭 9 farklı duygu algılayabiliyoruz: Mutlu, Üzgün, Kızgın, Romantik, Enerjik, Sakin, Stresli, Heyecanlı, Nostaljik
+            </p>
+        </div>
+    </div>
+</body>
+</html>

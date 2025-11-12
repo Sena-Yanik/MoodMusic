@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodMusic - Sonuç</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container result-container">
+        <div class="mood-badge">
+            {% if mood == 'mutlu' %}
+                <div class="mood-icon happy">😊</div>
+                <h2>Ruh Halin: <span class="mood-text happy-text">Mutlu</span></h2>
+                <p class="mood-description">Harika! Mutluluğunu paylaşan şarkılar seçtik!</p>
+            
+            {% elif mood == 'üzgün' %}
+                <div class="mood-icon sad">😢</div>
+                <h2>Ruh Halin: <span class="mood-text sad-text">Üzgün</span></h2>
+                <p class="mood-description">Anlıyoruz... Seni rahatlatacak şarkılar burada.</p>
+            
+            {% elif mood == 'kızgın' %}
+                <div class="mood-icon angry">😠</div>
+                <h2>Ruh Halin: <span class="mood-text angry-text">Kızgın</span></h2>
+                <p class="mood-description">Öfkeni atman için enerjik şarkılar!</p>
+            
+            {% elif mood == 'romantik' %}
+                <div class="mood-icon romantic">😍</div>
+                <h2>Ruh Halin: <span class="mood-text romantic-text">Romantik</span></h2>
+                <p class="mood-description">Aşk dolu anlar için özel şarkılar!</p>
+            
+            {% elif mood == 'enerjik' %}
+                <div class="mood-icon energetic">💪</div>
+                <h2>Ruh Halin: <span class="mood-text energetic-text">Enerjik</span></h2>
+                <p class="mood-description">Enerjini yükseltecek tempolu şarkılar!</p>
+            
+            {% elif mood == 'sakin' %}
+                <div class="mood-icon calm">😌</div>
+                <h2>Ruh Halin: <span class="mood-text calm-text">Sakin</span></h2>
+                <p class="mood-description">Huzurlu anlar için rahatlatıcı şarkılar.</p>
+            
+            {% elif mood == 'stresli' %}
+                <div class="mood-icon stressed">😰</div>
+                <h2>Ruh Halin: <span class="mood-text stressed-text">Stresli</span></h2>
+                <p class="mood-description">Stresi atman için sakinleştirici şarkılar.</p>
+            
+            {% elif mood == 'heyecanlı' %}
+                <div class="mood-icon excited">🎉</div>
+                <h2>Ruh Halin: <span class="mood-text excited-text">Heyecanlı</span></h2>
+                <p class="mood-description">Heyecanını paylaşan coşkulu şarkılar!</p>
+            
+            {% elif mood == 'nostaljik' %}
+                <div class="mood-icon nostalgic">🕰️</div>
+                <h2>Ruh Halin: <span class="mood-text nostalgic-text">Nostaljik</span></h2>
+                <p class="mood-description">Geçmişe götürecek hatıra şarkılar.</p>
+            
+            {% else %}
+                <div class="mood-icon neutral">🤔</div>
+                <h2><span class="mood-text neutral-text">Duygu Algılanamadı</span></h2>
+                <p class="mood-description">Yine de sana bir şarkı önerelim!</p>
+            {% endif %}
+        </div>
+
+        <div class="song-card">
+            {% if song.thumbnail %}
+                <img src="{{ song.thumbnail }}" alt="Şarkı kapağı" class="song-thumbnail">
+            {% else %}
+                <div class="song-thumbnail-placeholder">🎵</div>
+            {% endif %}
+            
+            <div class="song-info">
+                <h3 class="song-title">{{ song.title }}</h3>
+                <p class="song-artist">{{ song.artist }}</p>
+                {% if song.language %}
+                    <span class="song-language">🌍 {{ song.language }}</span>
+                {% endif %}
+            </div>
+
+            <div class="action-buttons">
+                {% if song.link %}
+                    <a href="{{ song.link }}" target="_blank" class="play-btn youtube-music">
+                        <span>▶️</span> YouTube Music'te Dinle
+                    </a>
+                {% endif %}
+                
+                {% if song.youtube_link %}
+                    <a href="{{ song.youtube_link }}" target="_blank" class="play-btn youtube">
+                        <span>🎥</span> YouTube'da Dinle
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="bottom-actions">
+            <a href="/" class="back-btn">
+                ↩️ Yeni Bir Şarkı Öner
+            </a>
+        </div>
+
+        <div class="info-box">
+            <p>💡 Her seferinde farklı bir şarkı öneriyoruz!</p>
+        </div>
+    </div>
+</body>
+</html>
